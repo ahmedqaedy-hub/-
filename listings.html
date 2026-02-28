@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ريم للسيارات - السيارات</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🚗 ريم للسيارات</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">الصفحة الرئيسية</a></li>
+                <li><a href="listings.html">السيارات</a></li>
+                <li><a href="buy.html">شراء</a></li>
+                <li><a href="sell.html">بيع</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="manage.html">إدارة</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>🔍 قائمة السيارات المتاحة</h2>
+            
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="ابحث عن سيارة...">
+                <button onclick="searchCars()">بحث</button>
+            </div>
+
+            <div class="filter-section">
+                <h3>تصفية حسب السعر</h3>
+                <div class="filter-options">
+                    <button onclick="filterByPrice(50000)">أقل من 50,000</button>
+                    <button onclick="filterByPrice(75000)">أقل من 75,000</button>
+                    <button onclick="filterByPrice(100000)">أقل من 100,000</button>
+                    <button onclick="filterByPrice(500000)">عرض الكل</button>
+                </div>
+            </div>
+
+            <div id="car-list"></div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 ريم للسيارات. جميع الحقوق محفوظة.</p>
+        <p>📱 اتصل بنا: +966 50 123 4567 | 📧 info@reem-cars.sa</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

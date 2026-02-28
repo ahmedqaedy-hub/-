@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ريم للسيارات - الصفحة الرئيسية</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🚗 ريم للسيارات</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">الصفحة الرئيسية</a></li>
+                <li><a href="listings.html">السيارات</a></li>
+                <li><a href="buy.html">شراء</a></li>
+                <li><a href="sell.html">بيع</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="manage.html">إدارة</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h2>مرحباً بك في ريم للسيارات</h2>
+            <p>أفضل منصة عربية لبيع وشراء السيارات بأسعار تنافسية وخدمة عملاء متميزة</p>
+        </section>
+        
+        <section>
+            <h2>لماذا تختار ريم للسيارات؟</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+                <div style="text-align: center; padding: 30px; background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%); border-radius: 16px; border: 1px solid #e5e7eb; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 25px rgba(196, 98, 45, 0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0, 0, 0, 0.06)'">
+                    <h3 style="color: #C4622D; margin-bottom: 12px; font-size: 1.4em; font-weight: 700;">🔍 تشكيلة واسعة</h3>
+                    <p style="color: #4b5563; font-size: 1.05em;">مئات السيارات من أفضل الماركات العالمية</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%); border-radius: 16px; border: 1px solid #e5e7eb; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 25px rgba(196, 98, 45, 0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0, 0, 0, 0.06)'">
+                    <h3 style="color: #C4622D; margin-bottom: 12px; font-size: 1.4em; font-weight: 700;">💰 أسعار مناسبة</h3>
+                    <p style="color: #4b5563; font-size: 1.05em;">أفضل الأسعار في السوق مع إمكانية التفاوض</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%); border-radius: 16px; border: 1px solid #e5e7eb; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 25px rgba(196, 98, 45, 0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0, 0, 0, 0.06)'">
+                    <h3 style="color: #C4622D; margin-bottom: 12px; font-size: 1.4em; font-weight: 700;">✅ ضمان جودة</h3>
+                    <p style="color: #4b5563; font-size: 1.05em;">جميع السيارات مفحوصة والفحص الميكانيكي مضمون</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%); border-radius: 16px; border: 1px solid #e5e7eb; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 25px rgba(196, 98, 45, 0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0, 0, 0, 0.06)'">
+                    <h3 style="color: #C4622D; margin-bottom: 12px; font-size: 1.4em; font-weight: 700;">📞 خدمة عملاء</h3>
+                    <p style="color: #4b5563; font-size: 1.05em;">فريق دعم متاح لمساعدتك في أي وقت</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>أحدث السيارات</h2>
+            <p>تصفح أفضل السيارات الجديدة والمستعملة</p>
+            <div id="car-list"></div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 ريم للسيارات. جميع الحقوق محفوظة.</p>
+        <p>📱 اتصل بنا: +966 50 123 4567 | 📧 info@reem-cars.sa</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

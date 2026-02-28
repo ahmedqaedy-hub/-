@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ريم للسيارات - إدارة السيارات</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .manage-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .manage-section {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .manage-section h3 {
+            color: #C4622D;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .cars-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .car-item {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .car-item:hover {
+            background: #eef2f7;
+            border-color: #C4622D;
+        }
+
+        .car-info {
+            flex: 1;
+        }
+
+        .car-info h4 {
+            color: #C4622D;
+            margin: 0 0 5px 0;
+            font-size: 1.1em;
+        }
+
+        .car-info p {
+            margin: 2px 0;
+            color: #4b5563;
+            font-size: 0.9em;
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+
+        @media (max-width: 1024px) {
+            .manage-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚗 ريم للسيارات</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">الصفحة الرئيسية</a></li>
+                <li><a href="listings.html">السيارات</a></li>
+                <li><a href="buy.html">شراء</a></li>
+                <li><a href="sell.html">بيع</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="manage.html">إدارة</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>⚙️ إدارة السيارات</h2>
+            <p>إضافة أو حذف السيارات من قاعدة البيانات</p>
+        </section>
+
+        <div class="manage-container">
+            <!-- قسم الإضافة -->
+            <div class="manage-section">
+                <h3>➕ إضافة سيارة جديدة</h3>
+                <form onsubmit="handleManageForm(event)" id="manage-form">
+                    <label for="new-car-name">اسم السيارة:</label>
+                    <input type="text" id="new-car-name" name="car-name" required>
+
+                    <label for="new-car-price">السعر (ريال):</label>
+                    <input type="number" id="new-car-price" name="car-price" required>
+
+                    <label for="new-car-year">سنة الصنع:</label>
+                    <input type="number" id="new-car-year" name="car-year" min="1990" max="2026" required>
+
+                    <label for="new-car-color">اللون:</label>
+                    <input type="text" id="new-car-color" name="car-color" required>
+
+                    <label for="new-car-mileage">المسافة المقطوعة (كم):</label>
+                    <input type="number" id="new-car-mileage" name="car-mileage" required>
+
+                    <label for="new-car-image">رابط الصورة (URL):</label>
+                    <input type="url" id="new-car-image" name="car-image" placeholder="https://example.com/image.jpg">
+
+                    <label for="new-car-description">الوصف:</label>
+                    <textarea id="new-car-description" name="car-description" placeholder="وصف قصير للسيارة..."></textarea>
+
+                    <button type="submit" style="background: linear-gradient(135deg, #C4622D 0%, #A84E1F 100%); margin-top: 15px;">إضافة السيارة</button>
+                </form>
+            </div>
+
+            <!-- قسم قائمة السيارات -->
+            <div class="manage-section">
+                <h3>📋 قائمة السيارات</h3>
+                <div class="cars-list" id="manage-cars-list">
+                    <p style="color: #999; text-align: center;">جاري التحميل...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 ريم للسيارات. جميع الحقوق محفوظة.</p>
+        <p>📱 اتصل بنا: +966 50 123 4567 | 📧 info@reem-cars.sa</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // عرض السيارات في صفحة الإدارة
+        function displayManageCars() {
+            const carsList = document.getElementById('manage-cars-list');
+            carsList.innerHTML = '';
+
+            if (cars.length === 0) {
+                carsList.innerHTML = '<p style="color: #999; text-align: center;">لا توجد سيارات</p>';
+                return;
+            }
+
+            cars.forEach(car => {
+                const carItem = document.createElement('div');
+                carItem.className = 'car-item';
+                carItem.innerHTML = `
+                    <div class="car-info">
+                        <h4>${car.name}</h4>
+                        <p><strong>السعر:</strong> ${car.price.toLocaleString()} ريال</p>
+                        <p><strong>السنة:</strong> ${car.year} | <strong>المسافة:</strong> ${car.mileage} كم</p>
+                        <p><strong>اللون:</strong> ${car.color}</p>
+                    </div>
+                    <button class="delete-btn" onclick="deleteCar(${car.id})">حذف</button>
+                `;
+                carsList.appendChild(carItem);
+            });
+        }
+
+        // معالج نموذج الإضافة
+        function handleManageForm(event) {
+            event.preventDefault();
+
+            const carName = document.getElementById('new-car-name').value.trim();
+            const carPrice = document.getElementById('new-car-price').value.trim();
+            const carYear = document.getElementById('new-car-year').value.trim();
+            const carColor = document.getElementById('new-car-color').value.trim();
+            const carMileage = document.getElementById('new-car-mileage').value.trim();
+            const carImage = document.getElementById('new-car-image').value.trim() || 'https://images.unsplash.com/photo-1553882900-d5160e3c3147?w=400&h=300&fit=crop';
+            const carDescription = document.getElementById('new-car-description').value.trim() || 'سيارة جديدة';
+
+            // التحقق من البيانات المطلوبة
+            if (!carName || !carPrice || !carYear || !carColor || !carMileage) {
+                alert('الرجاء ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            try {
+                const carData = {
+                    name: carName,
+                    price: carPrice,
+                    year: carYear,
+                    color: carColor,
+                    mileage: carMileage,
+                    image: carImage,
+                    description: carDescription
+                };
+
+                addCar(carData);
+                displayManageCars();
+                event.target.reset();
+                showNotification(`تم إضافة السيارة: ${carName}`, 'success');
+            } catch (error) {
+                console.error('خطأ في إضافة السيارة:', error);
+                alert('حدث خطأ في إضافة السيارة');
+            }
+        }
+
+        // تحميل السيارات وعرضها عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadCars();
+            displayManageCars();
+        });
+
+        // تحديث القائمة عند حذف سيارة (override deleteCar)
+        const originalDeleteCar = deleteCar;
+        window.deleteCar = function(carId) {
+            if (confirm('هل أنت متأكد من حذف هذه السيارة؟')) {
+                cars = cars.filter(c => c.id !== carId);
+                saveCarsToStorage();
+                displayManageCars();
+                showNotification('تم حذف السيارة بنجاح', 'success');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "cars": [
+    {
+      "id": 1,
+      "name": "تويوتا كامري 2023",
+      "year": 2023,
+      "price": 85000,
+      "color": "أسود",
+      "mileage": 5000,
+      "description": "سيارة عائلية فاخرة، حالة ممتازة",
+      "image": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=400&h=300&fit=crop"
+    },
+    {
+      "id": 2,
+      "name": "هوندا أكورد 2022",
+      "year": 2022,
+      "price": 75000,
+      "color": "أبيض",
+      "mileage": 15000,
+      "description": "سيارة اقتصادية وموثوقة",
+      "image": "https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=400&h=300&fit=crop"
+    },
+    {
+      "id": 3,
+      "name": "BMW X5 2023",
+      "year": 2023,
+      "price": 150000,
+      "color": "رمادي",
+      "mileage": 2000,
+      "description": "SUV فاخرة بأحدث التقنيات",
+      "image": "https://images.unsplash.com/photo-1617654112368-307921291f50?w=400&h=300&fit=crop"
+    },
+    {
+      "id": 4,
+      "name": "مرسيدس C300 2022",
+      "year": 2022,
+      "price": 95000,
+      "color": "أزرق",
+      "mileage": 20000,
+      "description": "سيارة أنيقة وفاخرة",
+      "image": "https://images.unsplash.com/photo-1606611281579-216ad0203b59?w=400&h=300&fit=crop"
+    },
+    {
+      "id": 5,
+      "name": "نيسان ألتيما 2021",
+      "year": 2021,
+      "price": 60000,
+      "color": "فضي",
+      "mileage": 35000,
+      "description": "سيارة موثوقة وبسعر مناسب",
+      "image": "https://images.unsplash.com/photo-1553882900-d5160e3c3147?w=400&h=300&fit=crop"
+    }
+  ]
+}
+

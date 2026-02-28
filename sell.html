@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ريم للسيارات - بيع</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🚗 ريم للسيارات</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">الصفحة الرئيسية</a></li>
+                <li><a href="listings.html">السيارات</a></li>
+                <li><a href="buy.html">شراء</a></li>
+                <li><a href="sell.html">بيع</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+                <li><a href="manage.html">إدارة</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>💰 بيع سيارتك معنا</h2>
+            <p>نحن نشتري السيارات بأفضل الأسعار والشروط. املأ النموذج أدناه وسنتواصل معك في أسرع وقت.</p>
+        </section>
+
+        <section>
+            <h2>📋 نموذج بيع السيارة</h2>
+            <form onsubmit="handleSellForm(event)">
+                <label for="car-name">اسم / موديل السيارة:</label>
+                <input type="text" id="car-name" name="car-name" required>
+
+                <label for="car-year">سنة الصنع:</label>
+                <input type="number" id="car-year" name="car-year" min="1990" max="2026" required>
+
+                <label for="car-price">السعر المطلوب:</label>
+                <input type="number" id="car-price" name="car-price" required>
+
+                <label for="car-mileage">المسافة المقطوعة (كيلومتر):</label>
+                <input type="number" id="car-mileage" name="car-mileage" required>
+
+                <label for="car-color">اللون:</label>
+                <input type="text" id="car-color" name="car-color" required>
+
+                <label for="car-condition">حالة السيارة:</label>
+                <input type="text" id="car-condition" name="car-condition" placeholder="ممتازة / جيدة جداً / جيدة" required>
+
+                <label for="car-image">رابط صورة السيارة (URL):</label>
+                <input type="url" id="car-image" name="car-image" placeholder="https://example.com/image.jpg">
+
+                <label for="car-description">وصف إضافي:</label>
+                <textarea id="car-description" name="car-description" placeholder="أي معلومات إضافية عن السيارة..."></textarea>
+
+                <label for="contact-phone">رقم الجوال:</label>
+                <input type="tel" id="contact-phone" name="contact-phone" required>
+
+                <label for="contact-name">اسمك:</label>
+                <input type="text" id="contact-name" name="contact-name" required>
+
+                <button type="submit">إرسال الطلب</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>🎯 لماذا تبيع سيارتك معنا؟</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="text-align: center; padding: 20px; background: #f0f7f0; border-radius: 10px;">
+                    <h3 style="color: #28a745;">✅ أسعار عادلة</h3>
+                    <p>نقدم أفضل القيمة لسيارتك بناءً على فحص شامل</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f0f7f0; border-radius: 10px;">
+                    <h3 style="color: #28a745;">⚡ عملية سريعة</h3>
+                    <p>إجراء الفحص والدفع والتسليم في أسرع وقت</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f0f7f0; border-radius: 10px;">
+                    <h3 style="color: #28a745;">📄 مستندات سهلة</h3>
+                    <p>نتولى جميع الإجراءات القانونية والتوثيقية</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f0f7f0; border-radius: 10px;">
+                    <h3 style="color: #28a745;">🛡️ ضمان الأمان</h3>
+                    <p>معاملة آمنة وموثوقة مع شركة معروفة</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 ريم للسيارات. جميع الحقوق محفوظة.</p>
+        <p>📱 اتصل بنا: +966 50 123 4567 | 📧 info@reem-cars.sa</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
